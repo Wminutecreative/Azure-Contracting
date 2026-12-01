@@ -1,6 +1,9 @@
 # Azure Contracting — Website Build (Astro + Tailwind)
 
 This file is the build brief for Claude Code. Read it fully before writing any code.
+
+> **The site is already built.** Before doing anything, also read `docs/handoff.md`: it records the current state,
+> decisions made since this brief, how the user likes to work, and open items.
 Client: **Azure Contracting** (construction, refurbishment & fit-out — Kildare, Ireland)
 Agency: **Minute Creative**
 

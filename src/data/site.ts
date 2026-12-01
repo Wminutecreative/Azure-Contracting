@@ -9,6 +9,16 @@ import wexford from '@/assets/clients/wexford-county-council.png';
 import fineos from '@/assets/clients/fineos.png';
 import intercontinental from '@/assets/clients/intercontinental.png';
 import mhl from '@/assets/testimonials/eanna-murtagh/mhl-hotel-collection-logo.png';
+import iconicOffices from '@/assets/clients/iconic-offices.png';
+import departmentOfEducation from '@/assets/clients/department-of-education.png';
+import centralBank from '@/assets/clients/central-bank-of-ireland.png';
+import vistamed from '@/assets/clients/vistamed.png';
+import avid from '@/assets/clients/avid.png';
+import santander from '@/assets/clients/santander.png';
+import clubsportive from '@/assets/clients/clubsportive.png';
+import aldi from '@/assets/clients/aldi.png';
+import eiElectronics from '@/assets/clients/ei-electronics.png';
+import opw from '@/assets/clients/opw.png';
 
 // Blog hidden for now: no pages are built, so /blog and every post 404. To bring it back set this to true and
 // uncomment the two Blog links below.
@@ -24,6 +34,7 @@ export const menuGroups: { title: string; links: NavLink[] }[] = [
   {
     title: 'Company',
     links: [
+      { label: 'Home', href: '/' },
       { label: 'About Us', href: '/about' },
       { label: 'Our Services', href: '/services' },
       { label: 'Client Testimonials', href: '/testimonials' },
@@ -40,7 +51,7 @@ export const menuGroups: { title: string; links: NavLink[] }[] = [
 
 // TODO: client to supply profile URLs. Icons render as non-links until a URL is set.
 export const social: { name: 'LinkedIn'; href: string }[] = [
-  { name: 'LinkedIn', href: '' },
+  { name: 'LinkedIn', href: 'https://ie.linkedin.com/company/azure-contracting-ltd' },
 ];
 
 export const footerNav: NavLink[] = [
@@ -78,6 +89,17 @@ export const clients: { name: string; logo: ImageMetadata; scale?: number }[] = 
   { name: 'Fineos', logo: fineos },
   { name: 'InterContinental Dublin', logo: intercontinental },
   { name: 'MHL Hotel Collection', logo: mhl, scale: 0.7 },
+  // Wide logos are drawn shorter (scale × the strip's logo height) so they sit at a similar visual weight
+  { name: 'Iconic Offices', logo: iconicOffices, scale: 0.55 },
+  { name: 'Department of Education', logo: departmentOfEducation, scale: 0.75 },
+  { name: 'Central Bank of Ireland', logo: centralBank, scale: 0.75 },
+  { name: 'VistaMed', logo: vistamed, scale: 0.45 },
+  { name: 'Avid', logo: avid, scale: 0.45 },
+  { name: 'Santander', logo: santander, scale: 0.42 },
+  { name: 'Club Sportive', logo: clubsportive, scale: 0.4 },
+  { name: 'Aldi', logo: aldi, scale: 0.85 },
+  { name: 'Ei Electronics', logo: eiElectronics, scale: 0.6 },
+  { name: 'Office of Public Works', logo: opw, scale: 0.6 },
 ];
 
 // "How we work" value cards (homepage + About Us); also used for their JSON-LD

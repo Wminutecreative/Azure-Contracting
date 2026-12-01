@@ -4,11 +4,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro check && astro build",
+    "dev": "node scripts/sanity-pull.mjs && astro dev",
+    "build": "node scripts/sanity-pull.mjs && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "og": "node scripts/og-screenshots.mjs"
+    "og": "node scripts/og-screenshots.mjs",
+    "cms:pull": "node scripts/sanity-pull.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
@@ -18,13 +19,15 @@
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/figtree": "^5.3.0",
     "@fontsource-variable/urbanist": "^5.3.0",
-    "@keystatic/astro": "^6.0.0",
-    "@keystatic/core": "^0.6.9",
+    "@sanity/astro": "^4.1.1",
+    "@sanity/client": "^7.28.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^5.18.2",
     "gsap": "^3.15.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "sanity": "^4.22.1",
+    "styled-components": "^6.7.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
   }

@@ -18,7 +18,7 @@ interface Props {
 }
 const { overlay = false, showLogo = true, dock = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => path.startsWith(href);
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 // In dock mode the foreground colour is driven by CSS (white over the hero → navy on the solid bar)
 const tone = dock ? 'hdr-fg' : overlay ? 'text-white' : 'text-navy';
 const dockLogoSize = 'text-[clamp(4.5rem,8.2vw,7.75rem)]';

@@ -207,7 +207,7 @@ const fields = [
 </style>
 
 <script>
-  type DL = { dataLayer?: Record<string, unknown>[] };
+  type DL = { dataLayer?: Record<string, unknown>[]; posthog?: { capture: (e: string, p?: object) => void } };
 
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const endpoint = form.dataset.endpoint ?? '';
@@ -295,7 +295,11 @@ const fields = [
         // Form-encoded POST = no CORS preflight, which Google Apps Script web apps need
         const res = await fetch(endpoint, { method: 'POST', body: data });
         const json = await res.json().catch(() => ({ ok: res.ok }));
-        if (!res.ok || !json.ok) throw new Error('rejected');
+        if (!res.ok || !json.ok) {
+          // The Apps Script's own error (e.g. a Gmail / Sheets permission problem) — visible in the browser console
+          console.error('Contact form endpoint rejected the submission:', json.error ?? `HTTP ${res.status}`);
+          throw new Error('rejected');
+        }
 
         const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
         const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
@@ -304,6 +308,7 @@ const fields = [
         showSuccess(name, email);
         const w = window as unknown as DL;
         (w.dataLayer ??= []).push({ event: 'generate_lead', form_name: 'contact', page_location: window.location.href });
+        w.posthog?.capture('generate_lead', { form_name: 'contact' });
       } catch {
         setStatus('error', 'Sorry, something went wrong sending your message. Please try again, or email us directly.');
       } finally {

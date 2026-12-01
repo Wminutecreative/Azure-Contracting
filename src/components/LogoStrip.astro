@@ -24,8 +24,8 @@ const { class: className } = Astro.props;
                   src={c.logo}
                   alt={`${c.name} logo`}
                   height={Math.min(c.logo.height, 184)}
-                  style={c.scale ? `transform: scale(${c.scale})` : undefined}
-                  class="h-12 w-auto opacity-90 grayscale transition-opacity hover:opacity-100 md:h-16 lg:h-[4.5rem]"
+                  style={c.scale ? `--s: ${c.scale}` : undefined}
+                  class="logo-img w-auto opacity-90 grayscale transition-opacity hover:opacity-100"
                 />
               </li>
             ))}
@@ -37,6 +37,21 @@ const { class: className } = Astro.props;
 </section>
 
 <style>
+  /* Logo height: 48px phones, 64px tablet, 72px desktop. A client's `scale` (site.ts) shrinks the real height, so
+     wide logos also take less width and the gaps between logos stay even. */
+  .logo-img {
+    height: calc(3rem * var(--s, 1));
+  }
+  @media (min-width: 48rem) {
+    .logo-img {
+      height: calc(4rem * var(--s, 1));
+    }
+  }
+  @media (min-width: 64rem) {
+    .logo-img {
+      height: calc(4.5rem * var(--s, 1));
+    }
+  }
   .marquee {
     --gap: clamp(2.5rem, 1.5rem + 4vw, 6rem);
     overflow: hidden;

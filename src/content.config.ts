@@ -5,10 +5,9 @@ import { sectorIds } from '@/data/sectors';
 // Entry ids come from file names and are used as URL slugs (e.g. projects/morrison-hotel.md → /projects/morrison-hotel).
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.md', base: './src/cms/projects' }),
   schema: ({ image }) =>
-    // Edited in Keystatic (keystatic.config.ts) — keep the two schemas in sync.
-    // Keystatic writes empty optional fields as '' / null, hence the nullish handling.
+    // Edited in Sanity (src/sanity/schemaTypes.ts); files written by scripts/sanity-pull.mjs — keep all three in sync.
     z.object({
       title: z.string(),
       sector: z.enum(sectorIds),
@@ -29,8 +28,8 @@ const projects = defineCollection({
 });
 
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  // Edited in Keystatic (keystatic.config.ts) — keep the two schemas in sync
+  loader: glob({ pattern: '**/*.md', base: './src/cms/blog' }),
+  // Edited in Sanity (src/sanity/schemaTypes.ts); files written by scripts/sanity-pull.mjs — keep all three in sync
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -44,10 +43,10 @@ const blog = defineCollection({
 });
 
 const testimonials = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/testimonials' }),
+  loader: glob({ pattern: '**/*.yaml', base: './src/cms/testimonials' }),
   schema: ({ image }) =>
     z.object({
-      // Edited in Keystatic (keystatic.config.ts) — keep the two schemas in sync
+      // Edited in Sanity (src/sanity/schemaTypes.ts); files written by scripts/sanity-pull.mjs — keep all three in sync
       name: z.string(),
       role: z.string().default(''),
       company: z.string(),
@@ -63,8 +62,8 @@ const testimonials = defineCollection({
 });
 
 const services = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/services' }),
-  // Edited in Keystatic (keystatic.config.ts) — keep the two schemas in sync
+  loader: glob({ pattern: '**/*.yaml', base: './src/cms/services' }),
+  // Edited in Sanity (src/sanity/schemaTypes.ts); files written by scripts/sanity-pull.mjs — keep all three in sync
   schema: ({ image }) =>
     z.object({
       category: z.string(),
@@ -82,7 +81,7 @@ const services = defineCollection({
 });
 
 const faqs = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/faqs' }),
+  loader: glob({ pattern: '**/*.yaml', base: './src/cms/faqs' }),
   schema: z.object({
     question: z.string(),
     answer: z.string(),
@@ -93,8 +92,8 @@ const faqs = defineCollection({
 });
 
 const team = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/team' }),
-  // Edited in Keystatic (keystatic.config.ts) — keep the two schemas in sync
+  loader: glob({ pattern: '**/*.yaml', base: './src/cms/team' }),
+  // Edited in Sanity (src/sanity/schemaTypes.ts); files written by scripts/sanity-pull.mjs — keep all three in sync
   schema: ({ image }) =>
     z.object({
       name: z.string(),

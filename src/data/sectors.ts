@@ -11,7 +11,7 @@ export const sectors: { id: SectorId; label: string; description: string }[] = [
 ];
 
 // Projects page filter chips, in display order. `slug` is the ?category= value in the URL; each project's
-// Keystatic "Sector" is one of these.
+// Sanity "Sector" is one of these.
 export const projectCategories: { id: SectorId; slug: string; label: string }[] = [
   { id: 'healthcare', slug: 'healthcare', label: 'Healthcare' },
   { id: 'offices', slug: 'office-fitout', label: 'Office Fitout' },

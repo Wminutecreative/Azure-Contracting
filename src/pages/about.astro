@@ -2,7 +2,7 @@
 // About Us — Figma 534:1311 (prototype 535:5812).
 // "Discover About Us" (static title) · hero: statement + Contact Us + photo, three fact cards that appear one by
 // one · photo + Purpose / Mission / Vision cards (hover: olive gradient + text reveal) · Precise / Engineered /
-// Versatile value cards · full-width building photo · "Our Team Members" (Keystatic → Team, hover cards) ·
+// Versatile value cards · full-width building photo · "Our Team Members" (Sanity → Team, hover cards) ·
 // FAQ → client logos → footer.
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -847,8 +847,8 @@ const orgExtra = {
     display: none;
   }
   .team-track > :global(.team-card) {
-    /* Two across the content column from tablet up, ~1.2 on phones */
-    width: clamp(16rem, calc((min(100vw - var(--gutter) * 2, var(--container-site)) - var(--team-gap)) / 2), 100vw);
+    /* Figma card width (629 × 473, ratio set in TeamCard); narrower when two don't fit, ~1.2 across on phones */
+    width: min(629px, calc((100vw - var(--gutter) * 2 - var(--team-gap)) / 2));
     scroll-snap-align: start;
   }
   @media (max-width: 47.99rem) {

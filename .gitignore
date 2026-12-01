@@ -19,3 +19,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# generated from Sanity by scripts/sanity-pull.mjs
+src/cms/

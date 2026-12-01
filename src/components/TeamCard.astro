@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
-// Team member flip card (About Us design, Teams Section). Front: portrait with a white, lime-bordered panel
-// holding name + job title. Back: white card with the short bio. Hover / keyboard focus flips the card;
-// touch screens flip it on tap.
+// Team member card (About Us design, Teams Section). At rest: portrait with a white, lime-bordered panel at the
+// bottom holding name + job title. Hover / keyboard focus / tap (touch): the panel grows up over the photo, the
+// name and title ride up with its top edge and the short bio fades in below them.
 interface Props {
   member: CollectionEntry<'team'>;
 }
@@ -15,104 +15,154 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
 ---
 
 <article class="team-card shrink-0" tabindex="0" aria-label={`${name}, ${title}`}>
-  <div class="team-flip">
-    <!-- Front -->
-    <div class="team-face team-front bg-[#eef1f4]">
-      <Image
-        src={photo}
-        alt={`Portrait of ${name}`}
-        widths={[400, 600, 800, 1000]}
-        sizes="(min-width: 1360px) 646px, (min-width: 768px) 50vw, 100vw"
-        loading="lazy"
-        draggable="false"
-        class="team-photo size-full object-cover object-top select-none"
-      />
-      <div class="border-neon absolute inset-x-4 bottom-4 rounded-2xl border bg-white px-5 py-4 sm:inset-x-6 sm:bottom-6 sm:px-6">
-        <h3 class="text-text-dark font-body text-h5 leading-tight font-medium">{name}</h3>
-        <p class="text-stat-label text-p1 mt-0.5">{title}</p>
-      </div>
+  <Image
+    src={photo}
+    alt={`Portrait of ${name}`}
+    widths={[400, 600, 800, 1000]}
+    sizes="(min-width: 768px) 629px, 85vw"
+    loading="lazy"
+    draggable="false"
+    class="team-photo size-full object-cover object-top select-none"
+  />
+  <div class="team-panel border-neon border bg-white">
+    <div class="team-head">
+      <h3 class="text-text-dark font-body text-h5 leading-tight font-medium">{name}</h3>
+      <p class="text-stat-label text-p1 mt-0.5">{title}</p>
     </div>
-
-    <!-- Back -->
-    <div class="team-face team-back bg-white">
-      {
-        paragraphs.length > 0 && (
-          <div class="team-bio text-text-medium text-p1 space-y-[1.4em]">
-            {paragraphs.map((p) => <p>{p}</p>)}
-          </div>
-        )
-      }
-    </div>
+    {
+      paragraphs.length > 0 && (
+        <div class="team-bio text-text-medium text-p1 space-y-[1.4em]">
+          {paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      )
+    }
   </div>
 </article>
 
 <style>
   .team-card {
+    --inset: clamp(1rem, 0.4rem + 1.6vw, 2rem);
+    --pad-x: clamp(1.25rem, 0.6rem + 1.8vw, 2.5rem);
+    --pad-y: clamp(1rem, 0.6rem + 1.1vw, 1.75rem);
+    position: relative;
     width: 100%;
-    aspect-ratio: 17 / 16;
-    perspective: 1600px;
+    aspect-ratio: 629 / 473; /* Figma card: 629 wide × 473 high */
+    overflow: hidden;
     border-radius: 1.25rem;
+    background: #eef1f4;
     cursor: pointer;
   }
   .team-card:focus-visible {
     outline: 2px solid var(--color-navy);
     outline-offset: 4px;
   }
-  .team-flip {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  .team-photo {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .team-face {
+
+  /* The panel is pinned to the bottom; its top edge moves. --collapsed (name + title + padding) is measured by the
+     script below; the fallback fits a one-line name and title. */
+  .team-panel {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: 1.25rem;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .team-back {
+    left: var(--inset);
+    right: var(--inset);
+    bottom: var(--inset);
+    top: calc(100% - var(--inset) - var(--collapsed, 6.5rem));
     display: flex;
-    align-items: center;
-    padding: clamp(1.5rem, 0.6rem + 2.4vw, 3rem);
-    transform: rotateY(180deg);
+    flex-direction: column;
+    gap: clamp(1.25rem, 0.5rem + 2vw, 2.75rem);
+    padding: var(--pad-y) var(--pad-x);
+    overflow: hidden;
+    border-radius: 1rem;
+    transition: top 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .team-head {
+    flex-shrink: 0;
   }
   .team-bio {
-    max-height: 100%;
+    min-height: 0;
     overflow-y: auto;
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
     text-transform: capitalize; /* Figma sets the bios in title case */
   }
 
-  /* Flip: hover on mouse devices, keyboard focus (not mouse-click focus, which would hold the card flipped after
-     the pointer leaves), tap (.is-flipped) on touch */
-  .team-card.is-flipped .team-flip,
-  .team-card:focus-visible .team-flip {
-    transform: rotateY(180deg);
+  /* Open: hover on mouse devices, keyboard focus (not mouse-click focus, which would hold it open after the pointer
+     leaves), tap (.is-open) on touch */
+  .team-card.is-open .team-panel,
+  .team-card:focus-visible .team-panel {
+    top: var(--inset);
+  }
+  .team-card.is-open .team-bio,
+  .team-card:focus-visible .team-bio {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s ease 0.25s,
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+  }
+  .team-card.is-open .team-photo,
+  .team-card:focus-visible .team-photo {
+    transform: scale(1.04);
   }
   @media (hover: hover) and (pointer: fine) {
-    .team-card:hover .team-flip {
-      transform: rotateY(180deg);
+    .team-card:hover .team-panel {
+      top: var(--inset);
+    }
+    .team-card:hover .team-bio {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.45s ease 0.25s,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    .team-card:hover .team-photo {
+      transform: scale(1.04);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .team-flip {
+    .team-panel,
+    .team-bio,
+    .team-photo,
+    .team-card:hover .team-bio,
+    .team-card.is-open .team-bio,
+    .team-card:focus-visible .team-bio {
       transition: none;
     }
   }
 </style>
 
 <script>
-  // Touch screens: tap a card to flip it, tap again (or another card) to flip back
-  document.querySelectorAll<HTMLElement>('.team-card').forEach((card) => {
+  const cards = document.querySelectorAll<HTMLElement>('.team-card');
+
+  // Resting panel height = name + title + padding + border, so longer names/titles that wrap still fit
+  const measure = (card: HTMLElement) => {
+    const panel = card.querySelector<HTMLElement>('.team-panel');
+    const head = card.querySelector<HTMLElement>('.team-head');
+    if (!panel || !head) return;
+    const cs = getComputedStyle(panel);
+    const extra =
+      parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    card.style.setProperty('--collapsed', `${head.offsetHeight + extra}px`);
+  };
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => measure(e.target as HTMLElement)));
+  cards.forEach((card) => {
+    measure(card);
+    ro.observe(card);
+  });
+
+  // Touch screens: tap a card to open it, tap again (or another card) to close
+  cards.forEach((card) => {
     card.addEventListener('click', () => {
       if (matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      const flip = !card.classList.contains('is-flipped');
-      document.querySelectorAll('.team-card.is-flipped').forEach((c) => c.classList.remove('is-flipped'));
-      card.classList.toggle('is-flipped', flip);
-      if (!flip) card.blur();
+      const open = !card.classList.contains('is-open');
+      document.querySelectorAll('.team-card.is-open').forEach((c) => c.classList.remove('is-open'));
+      card.classList.toggle('is-open', open);
+      if (!open) card.blur();
     });
   });
 </script>

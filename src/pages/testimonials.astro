@@ -2,7 +2,7 @@
 // Testimonials — Figma 534:1361 (prototype 535:5862).
 // Big title (static — no header/title animation on this page), testimonial rows in the connected-box layout
 // shared with Our Featured Work, then FAQ → client logos → footer.
-// Testimonials are managed in Keystatic (/keystatic → Testimonials); "Show on the Testimonials page" controls
+// Testimonials are managed in Sanity (/studio → Testimonials); "Show on the Testimonials page" controls
 // which appear here and "Order" sets the sequence.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BigOutlineHeading from '@/components/BigOutlineHeading.astro';
@@ -31,7 +31,7 @@ const breadcrumbs = {
   ],
 };
 
-// One Review per testimonial shown on this page (Keystatic → Testimonials), about the organisation
+// One Review per testimonial shown on this page (Sanity → Testimonials), about the organisation
 const reviews = testimonials.map((t) => reviewNode(t, pageUrl, orgId));
 ---
 

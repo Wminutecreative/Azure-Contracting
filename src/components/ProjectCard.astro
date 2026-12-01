@@ -18,7 +18,7 @@ interface Props {
 const { project, reverse = false, headingLevel: Heading = 'h3', eager = false } = Astro.props;
 const { title, excerpt, cover, coverAlt, gallery } = project.data;
 const href = `/projects/${project.id}`;
-// Photo slider: cover first, then the gallery (Keystatic → Projects → Gallery). With more than one photo the
+// Photo slider: cover first, then the gallery (Sanity → Projects → Gallery). With more than one photo the
 // photo can be dragged / swiped sideways, and a "Drag Here" pill follows the pointer while hovering it.
 const slides = [{ src: cover, alt: coverAlt }, ...gallery.filter((g) => g.src.src !== cover.src)];
 const multi = slides.length > 1;
