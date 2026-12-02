@@ -22,7 +22,8 @@ export default defineConfig({
     // Sanity Studio (the CMS) at /studio. Config: sanity.config.ts. Keep in sync with src/sanity/env.ts.
     sanity({ projectId: 'h51od7pb', dataset: 'production', useCdn: false, apiVersion: '2025-06-01', studioBasePath: '/studio' }),
     react(), // the Studio is a React app
-    sitemap({ filter: (page) => !page.includes('/studio') }),
+    // /components is the internal (noindex) component page; keep it and the Studio out of the sitemap
+    sitemap({ filter: (page) => !page.includes('/studio') && !page.includes('/components') }),
   ],
   vite: {
     // Cast: @tailwindcss/vite and Astro can ship different Vite type versions (type-only mismatch)

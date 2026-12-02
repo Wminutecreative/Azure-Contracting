@@ -2,7 +2,7 @@
 // Project detail — Figma 534:1796 (prototype 535:6296).
 // Title · two columns: photos (cover + gallery, stacked) | sticky "Introduction" panel (description + Client /
 // Location / Role) · "Other Similar Works" in the connected-box layout · client logos → footer.
-// All content comes from the Projects collection in Keystatic.
+// All content comes from the Projects collection (edited in Sanity).
 import { Image, getImage } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -24,7 +24,7 @@ interface Props {
 }
 const { project, all } = Astro.props;
 const { title, excerpt, cover, coverAlt, gallery, client, location, role, year, sector, metaTitle, metaDescription } = project.data;
-// Search / sharing: the SEO fields from Keystatic, else the title and a trimmed summary
+// Search / sharing: the SEO fields from Sanity, else the title and a trimmed summary
 const seoTitle = metaTitle ?? title;
 const seoDescription = metaDescription ?? (excerpt.length > 158 ? `${excerpt.slice(0, 155).trimEnd()}…` : excerpt);
 const { Content } = await render(project);
