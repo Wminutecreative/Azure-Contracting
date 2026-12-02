@@ -25,10 +25,10 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
         sizes="(min-width: 768px) 629px, 85vw"
         loading="lazy"
         draggable="false"
-        class="size-full object-cover object-top select-none"
+        class="size-full object-contain object-bottom select-none"
       />
       <div class="team-panel border-neon border bg-white">
-        <h3 class="text-text-dark font-body text-h5 leading-tight font-medium">{name}</h3>
+        <h3 class="text-text-dark font-heading text-h5 leading-tight font-medium">{name}</h3>
         <p class="text-stat-label text-p1 mt-0.5">{title}</p>
       </div>
     </div>
@@ -48,10 +48,10 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
 
 <style>
   .team-card {
-    --inset: clamp(1rem, 0.4rem + 1.6vw, 1.75rem);
+    --inset: clamp(1rem, 0.4rem + 1.6vw, 2rem);
     position: relative;
     width: 100%;
-    aspect-ratio: 629 / 473; /* Figma card: 629 wide × 473 high; the bio drops below this box */
+    aspect-ratio: 629 / 382; /* Figma card: 629 wide × 382 high; the bio drops below this box */
     border-radius: 1.25rem;
     cursor: pointer;
   }
@@ -73,17 +73,21 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
     background: #fff;
     transition: box-shadow 0.4s ease;
   }
+  /* Photo block: rounded on all four corners, so its bottom corners show against the white bio when open */
   .team-media {
     position: relative;
-    aspect-ratio: 629 / 473;
-    background: #c9c9c9;
+    aspect-ratio: 629 / 382;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #c8c8c8; /* same grey as the cut-out photos, so their edges don't show */
   }
   .team-panel {
     position: absolute;
+    /* Design (629 wide): 32px in from the sides, 16px up from the bottom, 108px tall */
     left: var(--inset);
     right: var(--inset);
-    bottom: var(--inset);
-    padding: clamp(0.875rem, 0.6rem + 0.7vw, 1.25rem) clamp(1rem, 0.6rem + 1vw, 1.5rem);
+    bottom: calc(var(--inset) / 2);
+    padding: clamp(0.875rem, 0.5rem + 1vw, 1.6rem) clamp(1rem, 0.6rem + 1vw, 1.5rem);
     border-radius: 1rem;
   }
 
@@ -98,7 +102,7 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
     overflow: hidden;
   }
   .team-bio {
-    padding: clamp(1.5rem, 1rem + 1.4vw, 2.5rem) clamp(1.25rem, 0.5rem + 2.4vw, 3.5rem);
+    padding: clamp(1.75rem, 1rem + 2vw, 3.25rem) clamp(1.25rem, 0.5rem + 2.8vw, 4rem) clamp(1.75rem, 1rem + 2vw, 3rem);
     opacity: 0;
     transform: translateY(-0.5rem);
     transition:
