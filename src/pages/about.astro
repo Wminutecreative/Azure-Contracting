@@ -835,10 +835,18 @@ const orgExtra = {
   .team-track {
     --track-inset: max(var(--gutter), calc((100% - var(--container-site)) / 2));
     --team-gap: clamp(1rem, 0.6rem + 0.8vw, 1.25rem);
+    /* Room below the cards for the hover bio to drop into: a scroll box clips anything past its padding, so the
+       padding is added and the same amount taken back with a negative margin. The bio then overlays the arrows
+       and the FAQ instead of pushing them down. */
+    --team-drop: 24rem;
     display: flex;
+    align-items: flex-start;
     gap: var(--team-gap);
     overflow-x: auto;
-    padding: 0.5rem var(--track-inset); /* block padding: room for the focus ring */
+    overflow-y: hidden;
+    padding: 0.5rem var(--track-inset) var(--team-drop); /* top padding: room for the focus ring */
+    margin-bottom: calc(0.5rem - var(--team-drop));
+    pointer-events: none; /* the empty drop area must not block clicks on the arrows / FAQ beneath it */
     scroll-padding-inline: var(--track-inset);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -850,8 +858,12 @@ const orgExtra = {
     /* Figma card width (629 × 473, ratio set in TeamCard); narrower when two don't fit, ~1.2 across on phones */
     width: min(629px, calc((100vw - var(--gutter) * 2 - var(--team-gap)) / 2));
     scroll-snap-align: start;
+    pointer-events: auto;
   }
   @media (max-width: 47.99rem) {
+    .team-track {
+      --team-drop: 32rem; /* narrower cards → taller bio */
+    }
     .team-track > :global(.team-card) {
       width: 80vw;
     }

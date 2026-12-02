@@ -7,7 +7,7 @@ export const sectors: { id: SectorId; label: string; description: string }[] = [
   { id: 'offices', label: 'Offices', description: 'Fit-outs built around a workplace that stays in use' },
   { id: 'hospitality', label: 'Hospitality', description: 'New builds and renovations, finished to open on time' },
   { id: 'healthcare', label: 'Healthcare', description: 'Fit-outs and upgrades built around spaces that stay in use' },
-  { id: 'public-buildings', label: 'Public Buildings and Education', description: 'Construction delivered to public safety and access standards' },
+  { id: 'public-buildings', label: 'Government & Public sector', description: 'Construction delivered to public safety and access standards' },
 ];
 
 // Projects page filter chips, in display order. `slug` is the ?category= value in the URL; each project's

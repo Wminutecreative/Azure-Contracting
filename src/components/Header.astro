@@ -244,10 +244,7 @@ const cls =
       backdrop-filter 0.35s ease,
       transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  /* Scrolling down hides the bar (slides up out of view); scrolling up brings it back (script below) */
-  :root.hdr-hidden .site-header[data-sticky] {
-    transform: translateY(-100%);
-  }
+  /* The bar stays on screen the whole time (no hide-on-scroll), so the menu is always one click away */
   @media (prefers-reduced-motion: reduce) {
     .site-header[data-sticky] {
       transition: none;
@@ -512,42 +509,6 @@ const cls =
       measure();
       queue();
     });
-  }
-</script>
-
-<script>
-  // Hide on scroll down, show on scroll up. Only once the bar is past its starting area (homepage: once the hero
-  // has gone and the bar is solid) and never while the menu is open or something in the bar has keyboard focus.
-  const header = document.querySelector<HTMLElement>('.site-header[data-sticky]');
-  if (header) {
-    const root = document.documentElement;
-    const isDock = header.hasAttribute('data-dock');
-    const menuEl = document.getElementById('site-menu') as HTMLDialogElement | null;
-    let lastY = window.scrollY;
-    let queued = false;
-
-    const update = () => {
-      queued = false;
-      const y = Math.max(0, window.scrollY);
-      const dy = y - lastY;
-      if (Math.abs(dy) < 6) return; // ignore tiny jitters
-      const past = isDock ? root.classList.contains('hdr-solid') : y > header.offsetHeight + 40;
-      const keep = menuEl?.open || !!header.querySelector(':focus-visible');
-      root.classList.toggle('hdr-hidden', dy > 0 && past && !keep);
-      lastY = y;
-    };
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!queued) {
-          queued = true;
-          requestAnimationFrame(update);
-        }
-      },
-      { passive: true },
-    );
-    // Tabbing into the bar always brings it back
-    header.addEventListener('focusin', () => root.classList.remove('hdr-hidden'));
   }
 </script>
 
