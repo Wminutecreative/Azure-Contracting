@@ -11,7 +11,7 @@ import LogoStrip from '@/components/LogoStrip.astro';
 import { getServices } from '@/lib/content';
 import { ogImageFor } from '@/lib/og';
 import ogSource from '@/assets/projects/iconic-offices/Hume_Atrium_Photo00001-scaled.jpg';
-import panelPhoto from '@/assets/services/panel/services-panel.jpg';
+import panelPhoto from '@/assets/services/panel/services-panel.png';
 
 const all = await getServices();
 const hero = all.find((s) => s.data.hero) ?? all[0];

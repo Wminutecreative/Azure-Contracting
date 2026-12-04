@@ -73,6 +73,12 @@
      FAQ section) — ScrollTrigger needs instant scrolling. */
   html {
     -webkit-text-size-adjust: 100%;
+    /* No visible page scrollbar (client request); the page still scrolls with wheel, trackpad, touch and keys */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
   body {
     background-color: var(--color-bg);
