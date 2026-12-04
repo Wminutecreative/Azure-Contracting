@@ -14,7 +14,7 @@ const { stats, class: className } = Astro.props;
 <dl class:list={['mx-auto flex max-w-[65.4rem] flex-col gap-10 sm:flex-row sm:justify-between sm:gap-6', className]}>
   {
     stats.map((stat, i) => (
-      <div class="flex flex-col-reverse gap-5 sm:items-left text-center align-center">
+      <div class="flex flex-col-reverse gap-5 sm:items-left text-center items-center">
         <dt class="text-[#0E1F3D] opacity-[.68] text-p1 leading-normal max-w-auto sm:max-w-[10rem] " data-line-reveal data-lr-delay={0.2 + i * 0.12}>
           {stat.label}
         </dt>
