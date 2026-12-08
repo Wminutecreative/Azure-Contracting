@@ -67,7 +67,16 @@ const screenshot = `/og/${route}.jpg`;
 const hasScreenshot = existsSync(join(process.cwd(), 'public', screenshot)); // builds run from the project root
 const ogImage = hasScreenshot ? screenshot : ogImageProp;
 const ogImageAlt = hasScreenshot ? `Preview of the Azure Contracting web page “${fullTitle}”` : ogImageAltProp;
-const ogImageUrl = new URL(ogImage, Astro.site);
+// The share image is fetched from the host that actually serves this build. Until www.azurecontracting.ie points at
+// Vercel it still runs the old site, where /og/*.jpg doesn't exist, so link previews came up empty. On Vercel the
+// project's production domain (later www.azurecontracting.ie itself) or the preview/branch URL is used instead;
+// local builds fall back to the canonical site. Canonical URLs and schema keep using Astro.site.
+const vercelHost =
+  process.env.VERCEL_ENV === 'production'
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+    : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+const assetBase = vercelHost ? `https://${vercelHost}` : Astro.site;
+const ogImageUrl = new URL(ogImage, assetBase);
 
 const gtmId = import.meta.env.PUBLIC_GTM_ID;
 const clarityId = import.meta.env.PUBLIC_CLARITY_ID;

@@ -35,3 +35,20 @@ same, so nothing changes on the website.
 
 - A hidden "honeypot" field silently drops most bot submissions.
 - A successful send pushes `generate_lead` to the GTM `dataLayer` (for Google Analytics conversion tracking).
+
+## Alternative: email from the client's own domain (Resend)
+
+Built 2026-12-08, **not switched on yet**. `src/pages/api/contact.ts` sends each enquiry through
+[Resend](https://resend.com) from `noreply@azurecontracting.ie` to `info@azurecontracting.ie` (reply-to = the
+enquirer). Email only: there is no spreadsheet log on this route.
+
+To switch over, once the domain shows **Verified** in Resend (needs the four DNS records at Reg365):
+
+1. Vercel → Settings → Environment Variables (Production + Preview):
+   - `RESEND_API_KEY` = the Resend API key (secret; never commit it)
+   - `PUBLIC_FORM_ENDPOINT` = `/api/contact` (replaces the Google Apps Script URL)
+   - optional: `CONTACT_TO` (comma-separated recipients), `CONTACT_FROM` (`Name <address@azurecontracting.ie>`)
+2. Redeploy, then send a test enquiry from `/contact`.
+
+To go back to the Google Sheet route, set `PUBLIC_FORM_ENDPOINT` to the Apps Script URL again and redeploy.
+If an email fails, the reason is in Vercel → Logs (function `/api/contact`).
