@@ -52,3 +52,4 @@ To switch over, once the domain shows **Verified** in Resend (needs the four DNS
 
 To go back to the Google Sheet route, set `PUBLIC_FORM_ENDPOINT` to the Apps Script URL again and redeploy.
 If an email fails, the reason is in Vercel → Logs (function `/api/contact`).
+
