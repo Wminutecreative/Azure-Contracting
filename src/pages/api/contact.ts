@@ -23,9 +23,15 @@ const line = (v: FormDataEntryValue | null, max: number) =>
     .slice(0, max);
 
 export const POST: APIRoute = async ({ request }) => {
-  let form: FormData;
+  // The site's form sends JSON (see ContactForm.astro); form data is accepted too
+  let form: { get: (key: string) => FormDataEntryValue | null };
   try {
-    form = await request.formData();
+    if ((request.headers.get('content-type') ?? '').includes('application/json')) {
+      const body = (await request.json()) as Record<string, unknown>;
+      form = { get: (key) => (typeof body[key] === 'string' ? (body[key] as string) : null) };
+    } else {
+      form = await request.formData();
+    }
   } catch {
     return json({ ok: false, error: 'Invalid form data' }, 400);
   }

@@ -292,8 +292,15 @@ const fields = [
       if (submitLabel) submitLabel.textContent = 'Sending…';
       setStatus('sending', '');
       try {
-        // Form-encoded POST = no CORS preflight, which Google Apps Script web apps need
-        const res = await fetch(endpoint, { method: 'POST', body: data });
+        // Our own endpoint (/api/contact, Resend) takes JSON: Astro's origin check blocks form-encoded POSTs on Vercel.
+        // An external endpoint (Google Apps Script) gets a form-encoded POST: no CORS preflight, which Apps Script needs.
+        const sameSite = endpoint.startsWith('/');
+        const res = await fetch(
+          endpoint,
+          sameSite
+            ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(data)) }
+            : { method: 'POST', body: data },
+        );
         const json = await res.json().catch(() => ({ ok: res.ok }));
         if (!res.ok || !json.ok) {
           // The Apps Script's own error (e.g. a Gmail / Sheets permission problem) — visible in the browser console
