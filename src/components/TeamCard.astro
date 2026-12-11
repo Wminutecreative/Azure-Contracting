@@ -10,7 +10,8 @@ interface Props {
   member: CollectionEntry<'team'>;
 }
 const { member } = Astro.props;
-const { name, role, qualifications, photo, bio } = member.data;
+const { name, role, qualifications, photo, bio, linkedin } = member.data;
+const firstName = name.split(/\s+/)[0];
 const title = qualifications ? `${role}, ${qualifications}` : role;
 const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
 ---
@@ -27,17 +28,42 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
         draggable="false"
         class="size-full object-contain object-bottom select-none"
       />
-      <div class="team-panel border-neon border bg-white">
-        <h3 class="text-text-dark font-heading text-h5 leading-tight font-medium">{name}</h3>
-        <p class="text-stat-label text-p3 md:text-p2 mt-0.5">{title}</p>
+      <div class="team-panel border-neon flex items-center gap-3 border bg-white">
+        <div class="min-w-0 flex-1">
+          <h3 class="text-text-dark font-heading text-h5 leading-tight font-medium">{name}</h3>
+          <p class="text-stat-label text-p3 md:text-p2 mt-0.5">{title}</p>
+        </div>
+        {
+          paragraphs.length > 0 && (
+            <span class="team-toggle" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+          )
+        }
       </div>
     </div>
     {
       paragraphs.length > 0 && (
         <div class="team-drop">
           <div class="team-drop-clip">
-            <div class="team-bio text-text-medium text-p3 md:text-[0.9375rem] space-y-[1.2em] text-center">
-              {paragraphs.map((p) => <p>{p}</p>)}
+            <div class="team-bio">
+              <p class="team-eyebrow">About {firstName}</p>
+              <div class="text-p3 md:text-[0.9375rem] space-y-[1em] leading-[1.7] text-[#303030]/80">
+                {paragraphs.map((p) => <p>{p}</p>)}
+              </div>
+              {
+                linkedin && (
+                  <a href={linkedin} target="_blank" rel="noopener noreferrer" class="team-linkedin">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6.94 8.5H4.2V19h2.74zM5.57 4.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2M19.8 13.1c0-2.9-1.55-4.8-4.1-4.8-1.35 0-2.27.7-2.66 1.37V8.5h-2.63V19h2.74v-5.3c0-1.4.36-2.6 1.9-2.6 1.52 0 1.53 1.43 1.53 2.7V19h2.74z" />
+                    </svg>
+                    View LinkedIn profile
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                )
+              }
             </div>
           </div>
         </div>
@@ -102,13 +128,67 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
     overflow: hidden;
   }
   .team-bio {
-    padding: clamp(1.75rem, 1rem + 1.5vw, 3.25rem) clamp(1.25rem, 0.5rem + 2.8vw, 4rem) clamp(1.75rem, 1rem + 2vw, 3rem);
+    padding: clamp(1.5rem, 1rem + 1.2vw, 2.5rem) var(--inset) clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
     opacity: 0;
     transform: translateY(-0.5rem);
     transition:
       opacity 0.25s ease,
       transform 0.25s ease;
-    text-transform: capitalize; /* Figma sets the bios in title case */
+  }
+  /* Small label above the bio, with a lime rule */
+  .team-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-navy);
+  }
+  .team-eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-neon);
+  }
+  .team-linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--color-light);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-navy);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .team-linkedin:hover,
+  .team-linkedin:focus-visible {
+    background: var(--color-neon);
+    border-color: var(--color-neon);
+  }
+  /* +/× in the name panel: shows the card opens, turns into a close mark when it does */
+  .team-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--color-navy);
+    color: var(--color-neon);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .team-card.is-open .team-toggle,
+  .team-card:focus-visible .team-toggle {
+    transform: rotate(45deg);
   }
 
   /* Open: hover on mouse devices, keyboard focus (not mouse-click focus), tap (.is-open) on touch */
@@ -142,6 +222,9 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
     .team-card:hover .team-drop {
       grid-template-rows: 1fr;
     }
+    .team-card:hover .team-toggle {
+      transform: rotate(45deg);
+    }
     .team-card:hover .team-bio {
       opacity: 1;
       transform: none;
@@ -151,10 +234,21 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
     }
   }
 
+  /* Phones: the card grows in place and pushes the section below down (no overlay) */
+  @media (max-width: 47.99rem) {
+    .team-card {
+      aspect-ratio: auto;
+    }
+    .team-inner {
+      position: relative;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .team-inner,
     .team-drop,
     .team-bio,
+    .team-toggle,
     .team-card:hover .team-bio,
     .team-card.is-open .team-bio,
     .team-card:focus-visible .team-bio {
@@ -166,8 +260,9 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
 <script>
   // Touch screens: tap a card to open it, tap again (or another card) to close
   document.querySelectorAll<HTMLElement>('.team-card').forEach((card) => {
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
       if (matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if ((e.target as HTMLElement).closest('a')) return; // the LinkedIn link shouldn't close the card
       const open = !card.classList.contains('is-open');
       document.querySelectorAll('.team-card.is-open').forEach((c) => c.classList.remove('is-open'));
       card.classList.toggle('is-open', open);

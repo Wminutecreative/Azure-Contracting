@@ -19,15 +19,15 @@ const year = new Date().getFullYear();
         <Logo class="text-[2.25rem]" />
       </a>
       <nav aria-label="Footer">
-        <ul class="text-p1 grid grid-cols-2 gap-x-10 gap-y-4 sm:flex sm:flex-wrap">
+        <ul class="flex flex-col gap-3 text-[0.9375rem] sm:text-p1 sm:flex-row sm:flex-wrap sm:gap-x-10 sm:gap-y-4">
           {footerNav.map((link) => <li data-footer-item><a href={link.href} class="hover:text-neon transition-colors">{link.label}</a></li>)}
         </ul>
       </nav>
     </div>
 
     <div class="text-p3 mt-14 flex max-w-[66%] flex-col-reverse gap-4 text-white/85 lg:mt-[6.25rem] lg:flex-row lg:items-center lg:justify-between">
-      <p class="text-[0.8125rem]">© {year} Azure Contracting Pvt. Ltd. All rights reserved.</p>
-      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[0.8125rem]">
+      <p class="text-[0.6875rem] text-white/70 sm:text-[0.8125rem] sm:text-white/85">© {year} Azure Contracting Pvt. Ltd. All rights reserved.</p>
+      <ul class="flex flex-col gap-2.5 text-[0.8125rem] sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
         {legalNav.map((link) => <li><a href={link.href} class="hover:text-neon transition-colors">{link.label}</a></li>)}
       </ul>
     </div>

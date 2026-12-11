@@ -35,7 +35,7 @@ const cover = (await getProjectCover('morrison-hotel')) ?? { src: about_building
 const ogImage = await ogImageFor(cover.src);
 
 const facts = [
-  'Founded in 2012 by two chartered surveyors from Irish contractors.',
+  'Founded in 2012 by two chartered surveyors',
   'Main contractor and PSCS on every project we deliver.',
   'Experienced in hospitality, offices & live public buildings.',
 ];
@@ -862,7 +862,7 @@ const orgExtra = {
   }
   @media (max-width: 47.99rem) {
     .team-track {
-      --team-drop: 28rem; /* narrower cards → taller bio */
+      --team-drop: 0rem; /* phones: the open card grows the row itself (see TeamCard) */
     }
     .team-track > :global(.team-card) {
       /* Full content width: with a narrower card the last one can't snap to the left edge and sits off to the right */

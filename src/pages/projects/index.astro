@@ -115,9 +115,35 @@ const schema = [
     outline-offset: 3px;
   }
   @media (max-width: 47.99rem) {
-    /* Phones: smaller chips, wrapped and centred so every option stays visible */
+    /* Phones: one line that scrolls sideways, running to the screen edges, faded at both ends */
+    .pf-chips {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0.25rem var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 1.75rem, #000 calc(100% - 1.75rem), transparent);
+      mask-image: linear-gradient(to right, transparent, #000 1.75rem, #000 calc(100% - 1.75rem), transparent);
+    }
+    .pf-chips::-webkit-scrollbar {
+      display: none;
+    }
+    /* Centred when they all fit, start-aligned (and scrollable) when they don't */
+    .pf-chip:first-child {
+      margin-left: auto;
+    }
+    .pf-chip:last-child {
+      margin-right: auto;
+    }
     .pf-chip {
+      flex: none;
       min-width: 0;
+      padding: 0.5rem 0.875rem;
+      border-radius: 0.625rem;
+      font-size: 0.8125rem;
+      white-space: nowrap;
     }
   }
 </style>

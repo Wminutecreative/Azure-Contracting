@@ -29,7 +29,7 @@ const multi = slides.length > 1;
 <article class="fw-row group relative" data-fw-row data-sector={project.data.sector} data-reverse={reverse ? '' : undefined}>
   <div
     class:list={[
-      'fw-img relative block overflow-hidden rounded-[2rem] md:absolute md:top-[2.55rem] md:bottom-[2.55rem] md:w-[calc(50%-2.375rem)] md:rounded-[2.25rem]',
+      'fw-img relative block overflow-hidden rounded-[1.5rem] md:absolute md:top-[2.55rem] md:bottom-[2.55rem] md:w-[calc(50%-2.375rem)] md:rounded-[2.25rem]',
       'md:left-0 md:group-data-reverse:right-0 md:group-data-reverse:left-auto',
       multi && 'is-slider',
     ]}
@@ -47,7 +47,7 @@ const multi = slides.length > 1;
             sizes="(min-width: 1340px) 960px, (min-width: 768px) 70vw, 150vw"
             loading={eager && i === 0 ? 'eager' : 'lazy'}
             draggable="false"
-            class="aspect-[1.08] h-full w-full shrink-0 object-cover md:aspect-auto"
+            class="aspect-[4/3] h-full w-full shrink-0 object-cover md:aspect-auto"
           />
         ))
       }
@@ -71,16 +71,16 @@ const multi = slides.length > 1;
   </div>
   <div
     class:list={[
-      'fw-card mt-3 flex flex-col justify-between gap-10 rounded-[2rem] border border-[#e6e9eb] bg-white px-[clamp(1.75rem,4.5vw,4.1rem)] py-[clamp(2rem,6vw,6.25rem)] md:mt-0 md:min-h-[clamp(28rem,44vw,41rem)] md:w-[calc(50%+0.5rem)] md:pb-[clamp(2rem,5.5vw,5.5rem)]',
+      'fw-card mt-3 flex flex-col justify-between gap-6 rounded-[1.5rem] border border-[#e6e9eb] bg-white px-6 py-7 md:gap-10 md:rounded-[2rem] md:px-[clamp(1.75rem,4.5vw,4.1rem)] md:py-[clamp(2rem,6vw,6.25rem)] md:mt-0 md:min-h-[clamp(28rem,44vw,41rem)] md:w-[calc(50%+0.5rem)] md:pb-[clamp(2rem,5.5vw,5.5rem)]',
       'md:ml-auto md:group-data-reverse:ml-0',
     ]}
     data-shape-rect
   >
-    <div class="flex flex-col gap-[1.125rem]">
-      <Heading class="font-body text-text-dark text-[clamp(1.5rem,2.2vw,2rem)] leading-tight font-normal tracking-[-0.01em]" data-fw-text>
+    <div class="flex flex-col gap-3 md:gap-[1.125rem]">
+      <Heading class="font-body text-text-dark text-[clamp(1.375rem,2.2vw,2rem)] leading-tight font-normal tracking-[-0.01em]" data-fw-text>
         <a href={href} class="hover:text-navy">{title}</a>
       </Heading>
-      <p class="text-[#454142] text-p1 leading-[1.35] text-pretty" data-fw-text>{excerpt}</p>
+      <p class="text-[#454142] text-[0.9375rem] leading-[1.5] text-pretty md:text-p1 md:leading-[1.35]" data-fw-text>{excerpt}</p>
     </div>
     <div data-fw-text>            
       <Button variant="outline" href={href} aria-label={`Know more about ${title}`} compact>Know More</Button>
