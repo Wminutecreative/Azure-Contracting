@@ -62,7 +62,7 @@ const loading = eager ? 'eager' : 'lazy';
     data-shape-rect
   >
     <div class="flex flex-col gap-8">
-      <div class="flex gap-1.5" role="img" aria-label={`Rated ${rating} out of 5`}>
+      <div class="flex gap-1.5 [&>svg]:h-auto [&>svg]:w-6 md:[&>svg]:w-[29px]" role="img" aria-label={`Rated ${rating} out of 5`}>
         {
           Array.from({ length: 5 }, (_, i) => (
             <svg width="29" height="27" class={i < rating ? 'text-[#FEB81C]' : 'text-[#eceef1]'} viewBox="0 0 29 27" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -72,13 +72,13 @@ const loading = eager ? 'eager' : 'lazy';
           ))
         }
       </div>
-      <blockquote class="text-[#303030] !opacity-[68%] text-[1.5rem] leading-[1.5]  font-medium text-pretty">
+      <blockquote class="text-[#303030] !opacity-[68%] text-[1rem] leading-[1.6] font-medium text-pretty md:text-[1.5rem] md:leading-[1.5]">
         <p>“{quote}”</p>
       </blockquote>
     </div>
     <figcaption>
-      <span class="text-[#303030] block text-[1.5rem] font-medium">{name}</span>
-      <span class="text-[#303030] !opacity-[68%] mt-2 block text-p1">{byline}</span>
+      <span class="text-[#303030] block text-[1.125rem] font-medium md:text-[1.5rem]">{name}</span>
+      <span class="text-[#303030] !opacity-[68%] mt-2 block text-p2 md:text-p1">{byline}</span>
     </figcaption>
   </div>
 </figure>

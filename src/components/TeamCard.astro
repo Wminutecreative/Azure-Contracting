@@ -29,14 +29,14 @@ const paragraphs = bio?.split(/\n+/).filter(Boolean) ?? [];
       />
       <div class="team-panel border-neon border bg-white">
         <h3 class="text-text-dark font-heading text-h5 leading-tight font-medium">{name}</h3>
-        <p class="text-stat-label text-p1 mt-0.5">{title}</p>
+        <p class="text-stat-label text-p3 md:text-p2 mt-0.5">{title}</p>
       </div>
     </div>
     {
       paragraphs.length > 0 && (
         <div class="team-drop">
           <div class="team-drop-clip">
-            <div class="team-bio text-text-medium text-p2 space-y-[1.4em] text-center">
+            <div class="team-bio text-text-medium text-p3 md:text-[0.9375rem] space-y-[1.2em] text-center">
               {paragraphs.map((p) => <p>{p}</p>)}
             </div>
           </div>

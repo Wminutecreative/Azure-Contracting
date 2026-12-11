@@ -862,10 +862,11 @@ const orgExtra = {
   }
   @media (max-width: 47.99rem) {
     .team-track {
-      --team-drop: 32rem; /* narrower cards → taller bio */
+      --team-drop: 28rem; /* narrower cards → taller bio */
     }
     .team-track > :global(.team-card) {
-      width: 80vw;
+      /* Full content width: with a narrower card the last one can't snap to the left edge and sits off to the right */
+      width: calc(100vw - var(--gutter) * 2);
     }
   }
   .team-track.is-dragging {

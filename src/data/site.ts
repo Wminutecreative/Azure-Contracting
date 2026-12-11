@@ -37,13 +37,13 @@ export const menuGroups: { title: string; links: NavLink[] }[] = [
       { label: 'Home', href: '/' },
       { label: 'About Us', href: '/about' },
       { label: 'Our Services', href: '/services' },
-      { label: 'Client Testimonials', href: '/testimonials' },
     ],
   },
   {
-    title: 'Resources',
+    title: 'Showcase',
     links: [
       { label: 'Our Projects', href: '/projects' },
+      { label: 'Client Testimonials', href: '/testimonials' },
       // { label: 'Blogs', href: '/blog' },
     ],
   },
