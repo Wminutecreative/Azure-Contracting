@@ -62,8 +62,8 @@ const socialIcons: Record<string, string> = {
     {
       showLogo && !dock ? (
         <a href="/" aria-label="Azure Contracting — home" class="justify-self-center">
-          {/* 3.86rem → 206px wide (2.9rem → 157px on phones), ~12% over the 184px design spec, the same size as the docked homepage logo */}
-          <Logo tone={overlay ? 'light' : 'dark'} class="text-[2.9rem] md:text-[3.86rem]" />
+          {/* 3.86rem → 206px wide (2.375rem → 128px on phones), ~12% over the 184px design spec, the same size as the docked homepage logo */}
+          <Logo tone={overlay ? 'light' : 'dark'} class="text-[2.375rem] md:text-[3.86rem]" />
         </a>
       ) : (
         <span />
@@ -459,8 +459,8 @@ const cls =
     let travel = 0;
     let endScale = 1;
     let queued = false;
-    // Docked logo width: 206px from tablet up (~12% over the 184px design spec), 157px on phones so it clears the menu + button
-    const dockW = () => (md.matches ? 206 : 157);
+    // Docked logo width: 206px from tablet up (~12% over the 184px design spec), 128px on phones so it sits in proportion with the menu + button
+    const dockW = () => (md.matches ? 206 : 128);
 
     const measure = () => {
       heroH = hero.offsetHeight;
